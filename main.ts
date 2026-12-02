@@ -419,8 +419,8 @@ function capFor(p: Puzzle): number {
   if (m <= 50) return WORK_MED;
   return WORK_LARGE;
 }
-const INPUT_DIR = process.argv[2] ?? '/input';
-const OUTPUT_DIR = process.argv[3] ?? '/output';
+const INPUT_DIR = '/input';
+const OUTPUT_DIR = '/output';
 const ids = readdirSync(INPUT_DIR).sort();
 const puzzles: { id: string; puzzle: Puzzle }[] = [];
 for (const id of ids) {
