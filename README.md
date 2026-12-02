@@ -4,8 +4,9 @@ An entry for make.fun's `nonogram-solver-01-run-20261202`.
 
 ## What it does
 
-`main.ts` reads every instance under `/input/<id>/puzzle.txt` and writes `/output/<id>/solution.txt`:
-one line a row, exactly the puzzle's width of cells, `#` for a filled cell and `.` for an empty one.
+`main.ts` reads every instance under `/input/<id>/puzzle.txt` and writes
+`/output/<id>/solution.txt`: one line a row, exactly the puzzle's width of cells, `#` for a filled
+cell and `.` for an empty one.
 
 A puzzle holds a width and a height, then the block lengths of every row top to bottom, then the
 block lengths of every column left to right. A clue line of `0` means the line has no blocks.
@@ -14,14 +15,12 @@ block lengths of every column left to right. A clue line of `0` means the line h
 
 **Line solving by dynamic programming.** For one line, the forward table says how many ways the
 first blocks fit in the first cells and the backward table says how many ways the rest fit in the
-last cells. A cell that every placement covers is filled; a cell that no placement covers is
-empty; a line with no placement at all is a contradiction. Because only the lines whose cells
-changed are solved again, a guess costs a few lines rather than the whole grid.
+last cells. A cell that every placement covers is filled; a cell that no placement covers is empty;
+a line with no placement at all is a contradiction. Only the lines whose cells changed are solved
+again, so a guess costs a few lines rather than the whole grid.
 
 **Search.** When propagation runs out, the search branches on the unknown cell whose row and column
 carry the fewest unknown cells, and tries that cell's two values, undoing every branch exactly.
-A finished grid is checked against every clue again, independently of the solver that built it,
-before it is written.
 
 **Budget.** The work is counted in units, never in clock time: one unit per `(blocks + 1) *
 (cells + 1)` of line solving. The units are a fixed function of the puzzle, so the two runs of the
@@ -39,6 +38,8 @@ The four puzzles of 15 to 30 cells a side and the one of 49 by 40 are solved out
 ones are not: their search does not finish inside the budget, and they keep the grid the
 propagation reached, which the checker scores zero but still counts as answered.
 
+Two runs on the practice set produce byte-identical answers, which the rules require.
+
 ## Layout
 
 - `main.ts` - the whole solver, the only file the entry runs
@@ -47,10 +48,13 @@ propagation reached, which the checker scores zero but still counts as answered.
 
 ## Running it locally
 
+The entry reads `/input` and writes `/output`, where the sandbox mounts them. To run it against the
+kit's practice set, pass the two directories:
+
 ```sh
-mkdir -p out
-MAKEFUN_INPUT_DIR=practice/input MAKEFUN_OUTPUT_DIR=out node main.ts
+node main.ts /path/to/practice/input /tmp/out
 ```
 
 Node 22, no dependencies beyond Node's own modules, no network, nothing read from outside
-`/input`, `/output` and `/tmp`.
+`/input`, `/output` and `/tmp`, and no environment or clock read: the same input always gives the
+same output.

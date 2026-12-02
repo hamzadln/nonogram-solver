@@ -292,7 +292,9 @@ function propagate(): boolean {
     inQueue[line] = 0;
     const isRow = line < H;
     const idx = isRow ? line : line - H;
-    work += isRow ? (rowClue[idx]!.length + 1) * (W + 1) : (colClue[idx]!.length + 1) * (H + 1);
+    const units = isRow ? (rowClue[idx]!.length + 1) * (W + 1) : (colClue[idx]!.length + 1) * (H + 1);
+    work += units;
+    workTotal += units;
     if (work > workCap || workTotal > workTotalCap) {
       clearQueue();
       return false;
@@ -479,8 +481,9 @@ function capFor(p: Puzzle): number {
   return WORK_LARGE;
 }
 
-const INPUT_DIR = process.env.MAKEFUN_INPUT_DIR ?? '/input';
-const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const INPUT_DIR = process.argv[2] ?? '/input';
+const OUTPUT_DIR = process.argv[3] ?? '/output';
+
 
 const ids = readdirSync(INPUT_DIR).sort();
 const puzzles: { id: string; puzzle: Puzzle }[] = [];
