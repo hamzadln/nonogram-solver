@@ -24,8 +24,11 @@ carry the fewest unknown cells, and tries that cell's two values, undoing every 
 
 **Budget.** The work is counted in units, never in clock time: one unit per `(blocks + 1) *
 (cells + 1)` of line solving. The units are a fixed function of the puzzle, so the two runs of the
-program on one set produce the same bytes, and the budget is the same on every run. The ten
-practice puzzles take about 9 seconds of the 60 seconds the rules allow.
+program on one set produce the same bytes, and the budget is the same on every run. The budget is
+split by size: the small puzzles get room for a harder draw, the middle ones get what they can
+use, and the largest ones get little, because no amount of searching inside the wall solves a
+grid drawn at half density. The ten
+practice puzzles take about seven seconds of the 60 seconds the rules allow.
 
 ## Results on the practice set
 
@@ -35,10 +38,13 @@ practice puzzles take about 9 seconds of the 60 seconds the rules allow.
 | this entry | 500 000 | 5 of 10 |
 
 The four puzzles of 15 to 30 cells a side and the one of 49 by 40 are solved outright. The larger
-ones are not: their search does not finish inside the budget, and they keep the grid the
-propagation reached, which the checker scores zero but still counts as answered.
+ones are not. Their grids are drawn at a density of about half, which leaves every line with a
+long slack, so the line solver cannot settle a single cell in them and the search has nothing to
+branch on. They keep the grid the propagation reached, which the checker scores zero but still
+counts as answered.
 
-Two runs on the practice set produce byte-identical answers, which the rules require.
+Two runs on the practice set produce byte-identical answers, which the rules require. The wall is
+about seven seconds of the sixty seconds the rules allow.
 
 ## Layout
 
