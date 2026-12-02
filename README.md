@@ -54,13 +54,13 @@ about seven seconds of the sixty seconds the rules allow.
 
 ## Running it locally
 
-The entry reads `/input` and writes `/output`, where the sandbox mounts them. To run it against the
-kit's practice set, pass the two directories:
+The entry reads `/input` and writes `/output`, where the sandbox mounts them, so running it means
+giving it the same shape:
 
 ```sh
-node main.ts /path/to/practice/input /tmp/out
+mkdir -p /output && cp -r /path/to/practice/input /input && node main.ts
 ```
 
 Node 22, no dependencies beyond Node's own modules, no network, nothing read from outside
-`/input`, `/output` and `/tmp`, and no environment or clock read: the same input always gives the
-same output.
+`/input`, `/output` and `/tmp`, and no environment, argument or clock read: the same input always
+gives the same output.
